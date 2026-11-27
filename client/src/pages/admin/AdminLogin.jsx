@@ -6,7 +6,7 @@ import toast from 'react-hot-toast';
 
 const AdminLogin = () => {
   const navigate = useNavigate();
-  const { login } = useAuth();
+  const { user, login } = useAuth();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
@@ -15,8 +15,8 @@ const AdminLogin = () => {
     e.preventDefault();
     try {
       setLoading(true);
-      await login(email, password);
-      navigate('/admin');
+      const res = await login(email, password);
+      if (res) navigate('/admin', { replace: true });
     } catch (err) {
       console.error(err);
     } finally {
@@ -29,8 +29,8 @@ const AdminLogin = () => {
       setLoading(true);
       setEmail('admin@foodiego.com');
       setPassword('admin123');
-      await login('admin@foodiego.com', 'admin123');
-      navigate('/admin');
+      const res = await login('admin@foodiego.com', 'admin123');
+      if (res) navigate('/admin', { replace: true });
     } catch (err) {
       console.error(err);
     } finally {

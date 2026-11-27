@@ -6,7 +6,7 @@ import toast from 'react-hot-toast';
 
 const DeliveryLoginPage = () => {
   const navigate = useNavigate();
-  const { login } = useAuth();
+  const { user, login } = useAuth();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
@@ -15,8 +15,8 @@ const DeliveryLoginPage = () => {
     e.preventDefault();
     try {
       setLoading(true);
-      await login(email, password);
-      navigate('/delivery');
+      const res = await login(email, password);
+      if (res) navigate('/delivery', { replace: true });
     } catch (err) {
       console.error(err);
     } finally {
@@ -29,8 +29,8 @@ const DeliveryLoginPage = () => {
       setLoading(true);
       setEmail('delivery@foodiego.com');
       setPassword('password123');
-      await login('delivery@foodiego.com', 'password123');
-      navigate('/delivery');
+      const res = await login('delivery@foodiego.com', 'password123');
+      if (res) navigate('/delivery', { replace: true });
     } catch (err) {
       console.error(err);
     } finally {
